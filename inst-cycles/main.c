@@ -169,8 +169,7 @@ int main(int argc, char *argv[]) {
   for (int rep = 0; rep < CT_REP; rep++) {
     for (int i = 0; i < function_count; i++) {
       functions[i].fnc();
-      asm volatile("mv a1, %0" : : "r"(rand()));
-      asm volatile("mv a2, %0" : : "r"(rand()));
+      asm volatile("mv a1, %0\n\tmv a2, %1" : : "r"(rand()), "r"(rand()) : "a1", "a2");
 
       uint64_t cycles = ((functions[i].fnc() - overhead) + 1023) / 1024;
       if (functions[i].cycles != -1 && functions[i].cycles != cycles) {
